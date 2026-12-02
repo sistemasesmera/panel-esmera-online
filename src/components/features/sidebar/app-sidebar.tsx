@@ -7,7 +7,7 @@ import { useState } from "react";
 import {
   LayoutDashboard, Kanban, GraduationCap, BookOpen,
   BookMarked, ScrollText, Settings, LogOut, CalendarCheck, CalendarDays, Zap,
-  ChevronLeft, ChevronRight, Award,
+  ChevronLeft, ChevronRight, Award, BarChart2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { AppRole } from "@/lib/domain/shared/permissions";
@@ -42,6 +42,7 @@ const GROUPS: NavGroup[] = [
   {
     label: "Sistema",
     items: [
+      { label: "Informes",  href: "/reports",     icon: BarChart2,  roles: ["administracion"] },
       { label: "Logs",     href: "/logs",        icon: ScrollText, roles: ["administracion"] },
       { label: "Usuarios", href: "/admin/users", icon: Settings,   roles: ["administracion"] },
     ],
