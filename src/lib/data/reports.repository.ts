@@ -23,15 +23,22 @@ function monthRange(year: number, month: number) {
 
 export async function getMonthlyCost(year: number, month: number): Promise<number | null> {
   if (year === 2026 && month === 10) return 1911.92;
-  const db = createAdminClient() as any;
-  const { data, error } = await db.rpc("get_monthly_cost", { p_year: year, p_month: month });
+  const db = createAdminClient();
+  const { data, error } = await db
+    .from("monthly_costs")
+    .select("amount")
+    .eq("year", year)
+    .eq("month", month)
+    .maybeSingle();
   if (error) return null;
-  return (data as number | null) ?? null;
+  return data?.amount ?? null;
 }
 
 export async function upsertMonthlyCost(year: number, month: number, amount: number): Promise<void> {
-  const db = createAdminClient() as any;
-  const { error } = await db.rpc("upsert_monthly_cost", { p_year: year, p_month: month, p_amount: amount });
+  const db = createAdminClient();
+  const { error } = await db
+    .from("monthly_costs")
+    .upsert({ year, month, amount }, { onConflict: "year,month" });
   if (error) throw new Error(error.message);
 }
 
