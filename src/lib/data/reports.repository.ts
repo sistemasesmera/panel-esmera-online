@@ -23,6 +23,7 @@ function monthRange(year: number, month: number) {
 
 export async function getMonthlyCost(year: number, month: number): Promise<number | null> {
   if (year === 2026 && month === 10) return 1911.92;
+  if (year === 2026 && month === 11) return 1226;
   const db = createAdminClient() as any;
   const { data, error } = await db
     .from("monthly_costs")
